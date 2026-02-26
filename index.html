@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>Protocol | Access Portal</title>
+    <style>
+        body { background: #0d1117; color: #c9d1d9; font-family: monospace; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+        .box { max-width: 500px; width: 90%; background: #161b22; border: 1px solid #30363d; border-radius: 12px; padding: 30px; text-align: center; }
+        input, select { background: #0d1117; border: 1px solid #30363d; color: #fff; padding: 10px; margin: 10px 0; width: 100%; border-radius: 6px; }
+        .btn { background: #238636; color: white; border: none; padding: 12px; width: 100%; border-radius: 6px; cursor: pointer; font-weight: bold; }
+        #res { margin-top: 20px; padding: 10px; display: none; border-radius: 6px; }
+        .ok { background: rgba(35,134,54,0.2); color: #aff5b4; border: 1px solid #238636; }
+        .err { background: rgba(248,81,73,0.2); color: #ffa198; border: 1px solid #f85149; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2 style="color:#58a6ff">> SYSTEM_CHECK.exe</h2>
+        <input type="number" id="a" placeholder="年龄 (Age)">
+        <input type="number" id="h" placeholder="身高 (cm)">
+        <input type="number" id="w" placeholder="体重 (kg)">
+        <select id="c">
+            <option value="">Cup 规格</option>
+            <option value="C">C (High-Capacity)</option>
+            <option value="D">D (Ultra)</option>
+        </select>
+        <input type="text" id="m" placeholder="MBTI (ENFP?)">
+        <button class="btn" onclick="chk()">RUN DIAGNOSTIC</button>
+        <div id="res"></div>
+    </div>
+    <script>
+        function chk() {
+            const a=document.getElementById('a').value, h=document.getElementById('h').value, w=document.getElementById('w').value, c=document.getElementById('c').value, m=document.getElementById('m').value.toUpperCase(), r=document.getElementById('res');
+            if(!a||!h||!w||!c||!m) return alert('数据缺失');
+            const bmi = (w/((h/100)**2)).toFixed(1);
+            let ok = a<20 && bmi>=19.5 && c!=='';
+            r.style.display = 'block';
+            if(ok) { r.className='ok'; r.innerHTML='<b>MATCH FOUND!</b><br>BMI: '+bmi+' | MBTI: '+m+'<br>结论: 允许接入。截图回传。'; }
+            else { r.className='err'; r.innerHTML='<b>ACCESS DENIED.</b><br>硬件不兼容，连接重置。'; }
+        }
+    </script>
+</body>
+</html>
